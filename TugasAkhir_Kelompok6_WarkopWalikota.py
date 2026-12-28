@@ -73,3 +73,16 @@ def rakha_laporan_harian(rakha_nama, rakha_daftar_nama, rakha_daftar_jumlah,rakh
     rakha_file_laporan.write("Pajak: Rp" + str(rakha_pajak) + "\n")
     rakha_file_laporan.write("TOTAL_BAYAR|" + str(rakha_total) + "\n")
     rakha_file_laporan.close()
+
+
+# rakha - 266250115
+def rakha_tutup_kasir():
+    rakha_total_harian = 0
+    rakha_file_laporan = open("laporan_warkop_walikota.txt", "r")
+
+    for rakha_baris in rakha_file_laporan:
+        if rakha_baris.startswith("TOTAL_BAYAR|"):
+            rakha_total_harian += int(rakha_baris[12:].strip())
+
+    rakha_file_laporan.close()
+    print("Total pendapatan harian: Rp", rakha_total_harian)
