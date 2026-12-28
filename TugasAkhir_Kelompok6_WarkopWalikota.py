@@ -98,6 +98,9 @@ def uswatun_hitung_diskon_biaya(uswatun_subtotal, uswatun_pesan_es_teh, uswatun_
         uswatun_diskon_voucher = 0
     if uswatun_voucher_valid:
         uswatun_diskon_voucher = 5000
+         uswatun_setelah_diskon = uswatun_subtotal - uswatun_diskon - uswatun_diskon_voucher
+    if uswatun_setelah_diskon < 0:
+        uswatun_setelah_diskon = 0
 
 
 
