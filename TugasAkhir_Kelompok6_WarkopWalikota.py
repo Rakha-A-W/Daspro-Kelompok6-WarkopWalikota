@@ -92,6 +92,11 @@ stipen_indeks = stipen_pilihan - 1
     return (stipen_keranjang_nama, stipen_keranjang_jumlah,
             stipen_keranjang_harga, stipen_subtotal, stipen_pesan_es_teh)
 
+# uswatun khasanah - 266250114
+def uswatun_hitung_diskon_biaya(uswatun_subtotal, uswatun_pesan_es_teh, uswatun_voucher_valid):
+    uswatun_diskon = (uswatun_subtotal // 35000) * 5000
+
+
 
 
 
