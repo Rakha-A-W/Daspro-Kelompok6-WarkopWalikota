@@ -101,6 +101,9 @@ def uswatun_hitung_diskon_biaya(uswatun_subtotal, uswatun_pesan_es_teh, uswatun_
          uswatun_setelah_diskon = uswatun_subtotal - uswatun_diskon - uswatun_diskon_voucher
     if uswatun_setelah_diskon < 0:
         uswatun_setelah_diskon = 0
+uswatun_tarif_pajak = 8
+    if uswatun_pesan_es_teh:
+        uswatun_tarif_pajak = 4
 
 
 
