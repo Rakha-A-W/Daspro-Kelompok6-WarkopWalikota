@@ -35,5 +35,14 @@ Cara Menjalankan:
   1. Pasang Python 3.
   2. Unduh repositori ini (Code > Download ZIP), lalu ekstrak.
   3. Buka terminal di folder hasil ekstrak.
-  4. Jalankan:
+  4. Jalankan: python TugasAkhir_Kelompok6_WarkopWalikota.py
 
+kalau ngga bisa atau python tidak dikenali, coba pake py (Windows)
+
+Cara Menggunakan:
+  1. Pilih 1 untuk transaksi, lalu masukkan nama pelanggan.
+  2. Pilih nomor menu dan jumlah porsi. Ketik 0 jika sudah selesai.
+  3. Konfirmasi pesanan dan masukkan voucher jika ada.
+  4. Pilih 2 untuk tutup kasir dan melihat total pendapatan harian.
+
+Riwayat transaksi tersimpan di laporan_warkop_walikota.txt. File ini dibuat ulang setiap kali program dijalankan.
