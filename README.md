@@ -36,10 +36,4 @@ Cara Menjalankan:
   2. Unduh repositori ini (Code > Download ZIP), lalu ekstrak.
   3. Buka terminal di folder hasil ekstrak.
   4. Jalankan:
-def stipen_proses_pesanan():
-    stipen_keranjang_nama = []
-    stipen_keranjang_jumlah = []
-    stipen_keranjang_harga = []
-    stipen_subtotal = 0
-    stipen_pesan_es_teh = False
 
