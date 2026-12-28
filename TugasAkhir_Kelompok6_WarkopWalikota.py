@@ -12,11 +12,36 @@ kode_menu = [1, 2, 3, 4]
 nama_menu = ["Kopi Susu Gula Aren", "Es Teh Tarik", "Pisang Epe Cokelat Keju", "Jalangkote (isi 3)"]
 kategori_menu = ["Minuman Dingin", "Minuman Dingin", "Makanan", "Makanan"]
 harga_menu = [15000, 12000, 18000, 10000]
-stok_menu = [10, 8, 5, 12]
+stok_menu = [10, 8, 5, 12] 
+# stipen immanuel - 266250116
 
+def stipen_proses_pesanan(): stipen_keranjang_nama = [] stipen_keranjang_jumlah = [] stipen_keranjang_harga = [] stipen_subtotal = 0
 
+stipen_pesan_es_teh = False
+while True:
 
+print("\nDAFTAR MENU")
 
+for stipen_i in range(4):
+
+print(kode_menu[stipen_i],
+
+nama_menu[stipen_i], "- Rp", harga_menu[stipen_i], "- Stok:", stok_menu[stipen_i])
+print("0. Selesai")
+        stipen_pilihan = input("Pilih menu: ")
+
+        if not stipen_pilihan.isdecimal():
+            print("Masukkan angka.")
+            continue
+
+        stipen_pilihan = int(stipen_pilihan)
+
+        if stipen_pilihan == 0:
+            break
+
+        if stipen_pilihan < 1 or stipen_pilihan > 4:
+            print("Menu tidak tersedia.")
+            continue
 
 
 
