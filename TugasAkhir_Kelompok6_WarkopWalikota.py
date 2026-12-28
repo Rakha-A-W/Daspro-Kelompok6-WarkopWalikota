@@ -104,6 +104,9 @@ def uswatun_hitung_diskon_biaya(uswatun_subtotal, uswatun_pesan_es_teh, uswatun_
 uswatun_tarif_pajak = 8
     if uswatun_pesan_es_teh:
         uswatun_tarif_pajak = 4
+ uswatun_pajak = uswatun_setelah_diskon * uswatun_tarif_pajak // 100
+ uswatun_total_bayar = uswatun_setelah_diskon + uswatun_pajak
+
 
 
 
