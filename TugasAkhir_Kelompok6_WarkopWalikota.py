@@ -106,6 +106,7 @@ uswatun_tarif_pajak = 8
         uswatun_tarif_pajak = 4
  uswatun_pajak = uswatun_setelah_diskon * uswatun_tarif_pajak // 100
  uswatun_total_bayar = uswatun_setelah_diskon + uswatun_pajak
+ return uswatun_diskon, uswatun_diskon_voucher, uswatun_tarif_pajak, uswatun_pajak, uswatun_total_bayar
 
 
 
