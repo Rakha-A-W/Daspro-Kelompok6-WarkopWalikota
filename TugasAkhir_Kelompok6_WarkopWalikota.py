@@ -43,7 +43,54 @@ print("0. Selesai")
             print("Menu tidak tersedia.")
             continue
 
+stipen_indeks = stipen_pilihan - 1
+        stipen_jumlah_input = input("Jumlah porsi: ")
 
+        if not stipen_jumlah_input.isdecimal():
+            print("Jumlah harus angka.")
+            continue
+
+        stipen_jumlah = int(stipen_jumlah_input)
+
+        if stipen_jumlah <= 0:
+            print("Jumlah harus lebih dari 0.")
+            continue
+
+        stipen_sudah_dipesan = 0
+        for stipen_i in range(len(stipen_keranjang_nama)):
+            if stipen_keranjang_nama[stipen_i] == nama_menu[stipen_indeks]:
+                stipen_sudah_dipesan += stipen_keranjang_jumlah[stipen_i]
+
+        if stipen_jumlah + stipen_sudah_dipesan > stok_menu[stipen_indeks]:
+            print("Stok tidak mencukupi.")
+            continue
+
+        stipen_keranjang_nama.append(nama_menu[stipen_indeks])
+        stipen_keranjang_jumlah.append(stipen_jumlah)
+        stipen_keranjang_harga.append(harga_menu[stipen_indeks])
+        stipen_subtotal += harga_menu[stipen_indeks] * stipen_jumlah
+
+        if stipen_indeks == 1:
+            stipen_pesan_es_teh = True
+
+    if stipen_subtotal == 0:
+        print("Pesanan kosong.")
+        return [], [], [], 0, False
+
+    print("\nSubtotal: Rp", stipen_subtotal)
+    stipen_konfirmasi = input("Konfirmasi pesanan? (Y/T): ")
+
+    if stipen_konfirmasi.upper() != "Y":
+        print("Pesanan dibatalkan.")
+        return [], [], [], 0, False
+
+    for stipen_i in range(len(stipen_keranjang_nama)):
+        for stipen_j in range(4):
+            if stipen_keranjang_nama[stipen_i] == nama_menu[stipen_j]:
+                stok_menu[stipen_j] -= stipen_keranjang_jumlah[stipen_i]
+
+    return (stipen_keranjang_nama, stipen_keranjang_jumlah,
+            stipen_keranjang_harga, stipen_subtotal, stipen_pesan_es_teh)
 
 
 
