@@ -14,3 +14,40 @@ kategori_menu = ["Minuman Dingin", "Minuman Dingin", "Makanan", "Makanan"]
 harga_menu = [15000, 12000, 18000, 10000]
 stok_menu = [10, 8, 5, 12]
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# rakha - 266250115
+def rakha_laporan_harian(rakha_nama, rakha_daftar_nama, rakha_daftar_jumlah,rakha_daftar_harga, rakha_subtotal, rakha_diskon,rakha_diskon_voucher, rakha_tarif_pajak, rakha_pajak, rakha_total):
+    print("\n===== WARKOP WALIKOTA =====")
+    print("Pelanggan:", rakha_nama)
