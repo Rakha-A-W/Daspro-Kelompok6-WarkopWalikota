@@ -60,3 +60,16 @@ def rakha_laporan_harian(rakha_nama, rakha_daftar_nama, rakha_daftar_jumlah,rakh
     print("Diskon voucher: Rp", rakha_diskon_voucher)
     print("Pajak", str(rakha_tarif_pajak) + "%: Rp", rakha_pajak)
     print("TOTAL BAYAR: Rp", rakha_total)
+
+    rakha_file_laporan = open("laporan_warkop_walikota.txt", "a")
+    rakha_file_laporan.write("\nPelanggan: " + rakha_nama + "\n")
+
+    for rakha_i in range(len(rakha_daftar_nama)):
+        rakha_file_laporan.write(rakha_daftar_nama[rakha_i] + " x " + str(rakha_daftar_jumlah[rakha_i]) + "\n")
+
+    rakha_file_laporan.write("Subtotal: Rp" + str(rakha_subtotal) + "\n")
+    rakha_file_laporan.write("Diskon khusus: Rp" + str(rakha_diskon) + "\n")
+    rakha_file_laporan.write("Diskon voucher: Rp" + str(rakha_diskon_voucher) + "\n")
+    rakha_file_laporan.write("Pajak: Rp" + str(rakha_pajak) + "\n")
+    rakha_file_laporan.write("TOTAL_BAYAR|" + str(rakha_total) + "\n")
+    rakha_file_laporan.close()
