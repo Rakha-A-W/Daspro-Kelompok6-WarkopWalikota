@@ -51,3 +51,12 @@ stok_menu = [10, 8, 5, 12]
 def rakha_laporan_harian(rakha_nama, rakha_daftar_nama, rakha_daftar_jumlah,rakha_daftar_harga, rakha_subtotal, rakha_diskon,rakha_diskon_voucher, rakha_tarif_pajak, rakha_pajak, rakha_total):
     print("\n===== WARKOP WALIKOTA =====")
     print("Pelanggan:", rakha_nama)
+
+    for rakha_i in range(len(rakha_daftar_nama)):
+        print(rakha_daftar_nama[rakha_i], "x", rakha_daftar_jumlah[rakha_i],"= Rp", rakha_daftar_jumlah[rakha_i] * rakha_daftar_harga[rakha_i])
+
+    print("Subtotal: Rp", rakha_subtotal)
+    print("Diskon khusus: Rp", rakha_diskon)
+    print("Diskon voucher: Rp", rakha_diskon_voucher)
+    print("Pajak", str(rakha_tarif_pajak) + "%: Rp", rakha_pajak)
+    print("TOTAL BAYAR: Rp", rakha_total)
