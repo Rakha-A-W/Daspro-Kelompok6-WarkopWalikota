@@ -3,19 +3,23 @@ Sistem Kasir Warkop Walikota
 
 Tugas Akhir Mata Kuliah Dasar Pemrograman, Kelompok 6. Program kasir berbasis terminal (CLI) menggunakan Python tanpa library eksternal.
 
-Anggota dan Pembagian Tugas
+Anggota dan Pembagian Tugas:
+
 -anggota 1:
   nama: Stipen Immanuel	
     NIM: 266250116	
       tugas: Menu, input pesanan, validasi dan pengurangan stok
+      
 -anggota 2:
   nama: Uswatun Khasanah
     NIM: 266250114	
       tugas: Diskon khusus, potongan voucher, dan pajak
+      
 -anggota 3:
   nama: Imam al'anfal
     NIM: 266250113	
       tugas: Validasi kode voucher
+      
 -anggota 4:
   nama: Rakha Aditya Wijaya
     NIM: 266250115	
