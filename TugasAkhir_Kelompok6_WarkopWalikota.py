@@ -193,3 +193,23 @@ while True:
     print("\n1. Transaksi")
     print("2. Tutup kasir")
     menu = input("Pilih: ")
+
+if menu == "1":
+        nama_pelanggan = input("Nama pelanggan: ")
+
+        (daftar_nama, daftar_jumlah, daftar_harga,
+         subtotal, pesan_es_teh) = stipen_proses_pesanan()
+
+        if subtotal == 0:continue
+
+        voucher_valid = False
+        pakai_voucher = input("Pakai voucher? (Y/T): ")
+
+        if pakai_voucher.upper() == "Y":
+            voucher = input("Masukkan voucher: ")
+            voucher_valid = imam_cek_voucher(voucher)
+
+            if voucher_valid:
+                print("Voucher valid.")
+            else:
+                print("Voucher tidak valid.")
