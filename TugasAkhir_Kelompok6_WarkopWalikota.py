@@ -112,7 +112,21 @@ def uswatun_hitung_diskon_biaya(uswatun_subtotal, uswatun_pesan_es_teh, uswatun_
 
     return uswatun_diskon, uswatun_diskon_voucher, uswatun_tarif_pajak, uswatun_pajak, uswatun_total_bayar
 
+# imam - 266250113
+def imam_cek_voucher(kode_voucher):
+    if len(kode_voucher) != 8:
+        return False
 
+    if not kode_voucher[3].isdigit():
+        return False
+
+    if not kode_voucher[4].isdigit():
+        return False
+
+    if int(kode_voucher[3]) % 2 == 1 and int(kode_voucher[4]) % 2 == 1:
+        return True
+
+    return False
 
 
 
