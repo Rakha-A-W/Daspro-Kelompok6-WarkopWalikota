@@ -213,3 +213,31 @@ if menu == "1":
                 print("Voucher valid.")
             else:
                 print("Voucher tidak valid.")
+
+(diskon, diskon_voucher, tarif_pajak, pajak, total) = uswatun_hitung_diskon_biaya(subtotal, pesan_es_teh, voucher_valid)
+
+        rakha_laporan_harian(nama_pelanggan, daftar_nama, daftar_jumlah, daftar_harga, subtotal, diskon, diskon_voucher, tarif_pajak, pajak, total)
+
+    elif menu == "2":
+        konfirmasi = input("Tutup kasir? (Y/T): ")
+
+        if konfirmasi.upper() == "Y":
+            total_harian = 0
+            file_laporan = open("laporan_warkop_walikota.txt", "r")
+
+            for baris in file_laporan:
+                if baris.startswith("TOTAL_BAYAR|"):
+                    total_harian += int(baris[12:].strip())
+
+            file_laporan.close()
+
+            print("Total pendapatan harian: Rp", total_harian)
+            print("\nSisa stok:")
+            for i in range(4):
+                print(nama_menu[i], ":", stok_menu[i])
+
+            print("Kasir ditutup.")
+            break
+
+    else:
+        print("Pilihan tidak tersedia.")
