@@ -180,3 +180,16 @@ def rakha_tutup_kasir():
 
     rakha_file_laporan.close()
     print("Total pendapatan harian: Rp", rakha_total_harian)
+
+
+# PROGRAM UTAMA
+print("KASIR WARKOP WALIKOTA - KELOMPOK 6")
+
+file_awal = open("laporan_warkop_walikota.txt", "w")
+file_awal.write("LAPORAN HARIAN WARKOP WALIKOTA\n")
+file_awal.close()
+
+while True:
+    print("\n1. Transaksi")
+    print("2. Tutup kasir")
+    menu = input("Pilih: ")
