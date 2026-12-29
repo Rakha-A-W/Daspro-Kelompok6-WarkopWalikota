@@ -6,28 +6,27 @@
 # Anggota 3: Imam al'anfal         266250113 
 # Anggota 4: Rakha Aditya Wijaya   266250115 
 
-
 # DATA MENU
 kode_menu = [1, 2, 3, 4]
 nama_menu = ["Kopi Susu Gula Aren", "Es Teh Tarik", "Pisang Epe Cokelat Keju", "Jalangkote (isi 3)"]
 kategori_menu = ["Minuman Dingin", "Minuman Dingin", "Makanan", "Makanan"]
 harga_menu = [15000, 12000, 18000, 10000]
 stok_menu = [10, 8, 5, 12] 
+
 # stipen immanuel - 266250116
+def stipen_proses_pesanan():
+    stipen_keranjang_nama = []
+    stipen_keranjang_jumlah = []
+    stipen_keranjang_harga = []
+    stipen_subtotal = 0
+    stipen_pesan_es_teh = False
 
-def stipen_proses_pesanan(): stipen_keranjang_nama = [] stipen_keranjang_jumlah = [] stipen_keranjang_harga = [] stipen_subtotal = 0
+    while True:
+        print("\nDAFTAR MENU")
+        for stipen_i in range(4):
+            print(kode_menu[stipen_i], nama_menu[stipen_i], "- Rp", harga_menu[stipen_i], "- Stok:", stok_menu[stipen_i])
 
-stipen_pesan_es_teh = False
-while True:
-
-print("\nDAFTAR MENU")
-
-for stipen_i in range(4):
-
-print(kode_menu[stipen_i],
-
-nama_menu[stipen_i], "- Rp", harga_menu[stipen_i], "- Stok:", stok_menu[stipen_i])
-print("0. Selesai")
+        print("0. Selesai")
         stipen_pilihan = input("Pilih menu: ")
 
         if not stipen_pilihan.isdecimal():
@@ -43,7 +42,7 @@ print("0. Selesai")
             print("Menu tidak tersedia.")
             continue
 
-stipen_indeks = stipen_pilihan - 1
+        stipen_indeks = stipen_pilihan - 1
         stipen_jumlah_input = input("Jumlah porsi: ")
 
         if not stipen_jumlah_input.isdecimal():
@@ -95,31 +94,23 @@ stipen_indeks = stipen_pilihan - 1
 # uswatun khasanah - 266250114
 def uswatun_hitung_diskon_biaya(uswatun_subtotal, uswatun_pesan_es_teh, uswatun_voucher_valid):
     uswatun_diskon = (uswatun_subtotal // 35000) * 5000
-        uswatun_diskon_voucher = 0
+
+    uswatun_diskon_voucher = 0
     if uswatun_voucher_valid:
         uswatun_diskon_voucher = 5000
-         uswatun_setelah_diskon = uswatun_subtotal - uswatun_diskon - uswatun_diskon_voucher
+
+    uswatun_setelah_diskon = uswatun_subtotal - uswatun_diskon - uswatun_diskon_voucher
     if uswatun_setelah_diskon < 0:
         uswatun_setelah_diskon = 0
-uswatun_tarif_pajak = 8
+
+    uswatun_tarif_pajak = 8
     if uswatun_pesan_es_teh:
         uswatun_tarif_pajak = 4
- uswatun_pajak = uswatun_setelah_diskon * uswatun_tarif_pajak // 100
- uswatun_total_bayar = uswatun_setelah_diskon + uswatun_pajak
- return uswatun_diskon, uswatun_diskon_voucher, uswatun_tarif_pajak, uswatun_pajak, uswatun_total_bayar
 
+    uswatun_pajak = uswatun_setelah_diskon * uswatun_tarif_pajak // 100
+    uswatun_total_bayar = uswatun_setelah_diskon + uswatun_pajak
 
-
-
-
-
-
-
-
-
-
-
-
+    return uswatun_diskon, uswatun_diskon_voucher, uswatun_tarif_pajak, uswatun_pajak, uswatun_total_bayar
 
 
 
@@ -163,7 +154,6 @@ def rakha_laporan_harian(rakha_nama, rakha_daftar_nama, rakha_daftar_jumlah,rakh
     rakha_file_laporan.write("Pajak: Rp" + str(rakha_pajak) + "\n")
     rakha_file_laporan.write("TOTAL_BAYAR|" + str(rakha_total) + "\n")
     rakha_file_laporan.close()
-
 
 # rakha - 266250115
 def rakha_tutup_kasir():
