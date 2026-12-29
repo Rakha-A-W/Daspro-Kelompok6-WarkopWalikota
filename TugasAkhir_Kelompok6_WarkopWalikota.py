@@ -113,34 +113,20 @@ def uswatun_hitung_diskon_biaya(uswatun_subtotal, uswatun_pesan_es_teh, uswatun_
     return uswatun_diskon, uswatun_diskon_voucher, uswatun_tarif_pajak, uswatun_pajak, uswatun_total_bayar
 
 # imam - 266250113
-def imam_cek_voucher(kode_voucher):
-    if len(kode_voucher) != 8:
+def imam_cek_voucher(imam_kode_voucher):
+    if len(imam_kode_voucher) != 8:
         return False
 
-    if not kode_voucher[3].isdigit():
+    if not imam_kode_voucher[3].isdecimal():
         return False
 
-    if not kode_voucher[4].isdigit():
+    if not imam_kode_voucher[4].isdecimal():
         return False
 
-    if int(kode_voucher[3]) % 2 == 1 and int(kode_voucher[4]) % 2 == 1:
+    if int(imam_kode_voucher[3]) % 2 == 1 and int(imam_kode_voucher[4]) % 2 == 1:
         return True
 
     return False
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 # rakha - 266250115
 def rakha_laporan_harian(rakha_nama, rakha_daftar_nama, rakha_daftar_jumlah,rakha_daftar_harga, rakha_subtotal, rakha_diskon,rakha_diskon_voucher, rakha_tarif_pajak, rakha_pajak, rakha_total):
@@ -181,7 +167,6 @@ def rakha_tutup_kasir():
     rakha_file_laporan.close()
     print("Total pendapatan harian: Rp", rakha_total_harian)
 
-
 # PROGRAM UTAMA
 print("KASIR WARKOP WALIKOTA - KELOMPOK 6")
 
@@ -194,7 +179,7 @@ while True:
     print("2. Tutup kasir")
     menu = input("Pilih: ")
 
-if menu == "1":
+    if menu == "1":
         nama_pelanggan = input("Nama pelanggan: ")
 
         (daftar_nama, daftar_jumlah, daftar_harga,
@@ -214,7 +199,7 @@ if menu == "1":
             else:
                 print("Voucher tidak valid.")
 
-(diskon, diskon_voucher, tarif_pajak, pajak, total) = uswatun_hitung_diskon_biaya(subtotal, pesan_es_teh, voucher_valid)
+        (diskon, diskon_voucher, tarif_pajak, pajak, total) = uswatun_hitung_diskon_biaya(subtotal, pesan_es_teh, voucher_valid)
 
         rakha_laporan_harian(nama_pelanggan, daftar_nama, daftar_jumlah, daftar_harga, subtotal, diskon, diskon_voucher, tarif_pajak, pajak, total)
 
@@ -222,16 +207,8 @@ if menu == "1":
         konfirmasi = input("Tutup kasir? (Y/T): ")
 
         if konfirmasi.upper() == "Y":
-            total_harian = 0
-            file_laporan = open("laporan_warkop_walikota.txt", "r")
+            rakha_tutup_kasir()
 
-            for baris in file_laporan:
-                if baris.startswith("TOTAL_BAYAR|"):
-                    total_harian += int(baris[12:].strip())
-
-            file_laporan.close()
-
-            print("Total pendapatan harian: Rp", total_harian)
             print("\nSisa stok:")
             for i in range(4):
                 print(nama_menu[i], ":", stok_menu[i])
@@ -241,3 +218,4 @@ if menu == "1":
 
     else:
         print("Pilihan tidak tersedia.")
+        
